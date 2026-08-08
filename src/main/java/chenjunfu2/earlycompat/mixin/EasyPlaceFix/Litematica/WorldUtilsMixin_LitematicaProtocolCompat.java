@@ -179,7 +179,7 @@ public abstract class WorldUtilsMixin_LitematicaProtocolCompat
 		
 		//获取物品nbt
 		ItemStack itemStack = block.asItem().getDefaultStack();
-		blockEntity.setStackNbt(itemStack);
+		blockEntity.setStackNbt(itemStack, world.getRegistryManager());
 		
 		//协议映射
 		int protocolAdditionValue = itemStackProtocolDataAdapter.earlycompat$toProtocolValueAddition(itemStack);
