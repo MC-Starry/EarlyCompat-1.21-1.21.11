@@ -3,7 +3,8 @@ package chenjunfu2.earlycompat.mixin.EasyPlaceFix.Vanilla;
 import chenjunfu2.earlycompat.util.BlockProtocolStateAdapter;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.WallMountedBlock;
-import net.minecraft.block.enums.WallMountLocation;
+// WallMountLocation → BlockFace in 1.21 yarn
+import net.minecraft.block.enums.BlockFace;
 import net.minecraft.item.ItemPlacementContext;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -24,7 +25,7 @@ public abstract class WallMountedBlockMixin_VanillaProtocolCompat implements Blo
 	public @Nullable BlockState earlycompat$fromProtocolValue(int extraProtocolValue, BlockState fromState, ItemPlacementContext context)
 	{
 		int faceOridinal = ((extraProtocolValue & 0b0011_0000) >>> 4) % 3;//0~2
-		return fromState.with(WallMountedBlock.FACE, WallMountLocation.values()[faceOridinal]);
+		return fromState.with(WallMountedBlock.FACE, BlockFace.values()[faceOridinal]);
 	}
 	
 	@Override
