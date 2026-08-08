@@ -134,7 +134,7 @@ public class MixinPlugin implements IMixinConfigPlugin
 
 		//前置库（库提供者）
 		isMagicLibAvailable = checkModVersion("MagicLib","magiclib","0.8.600+");
-		isMalilibAvailable = checkModVersion("MaLiLib", "malilib", "0.20.0+");
+		isMalilibAvailable = checkModVersion("MaLiLib", "malilib", "0.18.0+");
 
 		//MASA家族（协议使用者）
 		isMasaGadgetAvailable = checkModVersion("MasaGadget","masa_gadget_mod","4.1.0+") && isMagicLibAvailable && isMalilibAvailable;
