@@ -1,7 +1,6 @@
 package chenjunfu2.earlycompat.mixin.EasyPlaceFix.Vanilla;
 
 import chenjunfu2.earlycompat.EarlyCompat;
-import chenjunfu2.earlycompat.accessor.PlaceStateAccessor;
 import net.minecraft.block.AbstractRailBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.util.math.BlockPos;
@@ -22,10 +21,9 @@ public abstract class AbstractRailBlockMixin_VanillaProtocolCompat
 	)
 	private void cancelUpdate(World world, BlockPos pos, BlockState state, boolean forceUpdate, CallbackInfoReturnable<BlockState> cir)
 	{
-		if(!EarlyCompat.EASY_PLACE_RAIL_NO_UPDATE) return;
-
-		// Check if easy place is currently active via the static thread-local flag
-		if(state.getBlock().asItem() instanceof PlaceStateAccessor pa && pa.earlycompat$isEasyPlaceState())
+		// WorldUtilsMixin sets IS_EASY_PLACING = true on client thread before interactBlock
+		// Server thread reads it here — works in single-player integrated server
+		if(EarlyCompat.EASY_PLACE_RAIL_NO_UPDATE && EarlyCompat.IS_EASY_PLACING)
 		{
 			EarlyCompat.LOGGER.info("[RailMixin] EasyPlace active, blocking rail update at {}", pos);
 			cir.setReturnValue(state);
