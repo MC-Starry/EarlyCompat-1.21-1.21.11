@@ -15,10 +15,11 @@ import java.util.Set;
 
 public class MixinPlugin implements IMixinConfigPlugin
 {
-	private boolean isDecoratedPotEarlyAvailable = false;
-	private boolean isCrafterEarlyAvailable = false;
-	private boolean isCopperBulbEarlyAvailable = false;
-	
+	// 1.21+ has Crafter, Copper Bulb, Decorated Pot as vanilla blocks — always available
+	private static final boolean IS_DECORATED_POT_AVAILABLE = true;
+	private static final boolean IS_CRAFTER_AVAILABLE = true;
+	private static final boolean IS_COPPER_BULB_AVAILABLE = true;
+
 	private boolean isFabricCarpetAvailable = false;
 	private boolean isCarpetExtraAvailable = false;
 	private boolean isPluslsCarpetAdditionAvailable = false;
@@ -123,23 +124,21 @@ public class MixinPlugin implements IMixinConfigPlugin
 			EarlyCompat.LOGGER.info("onLoad environment: UNKNOWN");
 		}
 		
-		//移植MOD（新增方块、内容）
-		isDecoratedPotEarlyAvailable = checkModVersion("DecoratedPotEarly","decoratedpotearly","1.0.2+");
-		isCrafterEarlyAvailable = checkModVersion("CrafterEarly","crafter-early","1.0.0+");
-		isCopperBulbEarlyAvailable = checkModVersion("BulbBlockMixin","copper-bulb-early","1.0.3+");
-		
+		// 1.21+ has Crafter, Copper Bulb, Decorated Pot as vanilla blocks — always available
+		EarlyCompat.LOGGER.info("Crafter/CopperBulb/DecoratedPot are vanilla in 1.21+ — always loaded");
+
 		//Carpet家族（协议提供者）
-		isFabricCarpetAvailable = checkModVersion("Carpet","carpet","1.4.112+");
-		isCarpetExtraAvailable = checkModVersion("CarpetExtra","carpet-extra","1.4.115+") && isFabricCarpetAvailable;
-		isPluslsCarpetAdditionAvailable = checkModVersion("PluslsCarpetAddition","pca-1_20_1","0.3.190+") && isFabricCarpetAvailable;
-		
+		isFabricCarpetAvailable = checkModVersion("Carpet","carpet","1.4.147+");
+		isCarpetExtraAvailable = checkModVersion("CarpetExtra","carpet-extra","1.4.147+") && isFabricCarpetAvailable;
+		isPluslsCarpetAdditionAvailable = checkModVersion("PluslsCarpetAddition","pca-1_21","1.0.0+") && isFabricCarpetAvailable;
+
 		//前置库（库提供者）
-		isMagicLibAvailable = checkModVersion("MagicLib","magiclib","0.8.576+");
-		isMalilibAvailable = checkModVersion("MaLiLib", "malilib", "0.16.0+");
-		
+		isMagicLibAvailable = checkModVersion("MagicLib","magiclib","0.8.600+");
+		isMalilibAvailable = checkModVersion("MaLiLib", "malilib", "0.20.0+");
+
 		//MASA家族（协议使用者）
-		isMasaGadgetAvailable = checkModVersion("MasaGadget","masa_gadget_mod","4.0.373+") && isMagicLibAvailable && isMalilibAvailable;
-		isLitematicaAvailable = checkModVersion("Litematica","litematica","0.15.4+") && isMalilibAvailable;
+		isMasaGadgetAvailable = checkModVersion("MasaGadget","masa_gadget_mod","4.1.0+") && isMagicLibAvailable && isMalilibAvailable;
+		isLitematicaAvailable = checkModVersion("Litematica","litematica","0.16.0+") && isMalilibAvailable;
 	}
 	
 	@Override
@@ -157,64 +156,64 @@ public class MixinPlugin implements IMixinConfigPlugin
 			return isPluslsCarpetAdditionAvailable;
 		}
 		
-		// PCA陶罐移植修复
+		// PCA陶罐 — vanilla in 1.21+
 		if (mixinClassName.endsWith("_PcaDecoratedPotEarlyCompat"))
 		{
-			return isPluslsCarpetAdditionAvailable && isDecoratedPotEarlyAvailable;
+			return isPluslsCarpetAdditionAvailable; // DecoratedPot is vanilla, no extra mod needed
 		}
-		
-		// PCA合成器移植修复
+
+		// PCA合成器 — vanilla in 1.21+
 		if (mixinClassName.endsWith("_PcaCrafterEarlyCompat"))
 		{
-			return isPluslsCarpetAdditionAvailable && isCrafterEarlyAvailable;
+			return isPluslsCarpetAdditionAvailable; // Crafter is vanilla, no extra mod needed
 		}
-		
+
 		// Masa原版方块同步修复
 		if(mixinClassName.endsWith("_MasaVanillaCompat"))
 		{
 			return isMasaGadgetAvailable;
 		}
-		
-		// Masa陶罐移植同步修复
+
+		// Masa陶罐 — vanilla in 1.21+
 		if(mixinClassName.endsWith("_MasaDecoratedPotEarlyCompat"))
 		{
-			return isMasaGadgetAvailable && isDecoratedPotEarlyAvailable;
+			return isMasaGadgetAvailable; // DecoratedPot is vanilla
 		}
-		
-		// Masa合成器方块同步修复
+
+		// Masa合成器 — vanilla in 1.21+
 		if(mixinClassName.endsWith("_MasaCrafterEarlyCompat"))
 		{
-			return isMasaGadgetAvailable && isCrafterEarlyAvailable;
+			return isMasaGadgetAvailable; // Crafter is vanilla
 		}
-		
+
 		// Malilib原版修复
 		if(mixinClassName.endsWith("_MalilibVanillaCompat"))
 		{
 			return isMalilibAvailable;
 		}
-		
-		// Malilib合成器移植修复
+
+		// Malilib合成器 — vanilla in 1.21+
 		if(mixinClassName.endsWith("_MalilibCrafterEarlyCompat"))
 		{
-			return isMalilibAvailable && isCrafterEarlyAvailable;
+			return isMalilibAvailable; // Crafter is vanilla
 		}
-		
+
 		// 原版协议实现
 		if(mixinClassName.endsWith("_VanillaProtocolCompat"))
 		{
 			return isLitematicaAvailable || isCarpetExtraAvailable;
 		}
-		
-		// 铜灯协议实现
+
+		// 铜灯协议 — vanilla in 1.21+
 		if(mixinClassName.endsWith("_CopperBlubEarlyProtocolCompat"))
 		{
-			return isCopperBulbEarlyAvailable;
+			return true; // Copper Bulb is vanilla in 1.21+
 		}
-		
-		// 合成器协议实现
+
+		// 合成器协议 — vanilla in 1.21+
 		if(mixinClassName.endsWith("_CrafterEarlyProtocolCompat"))
 		{
-			return isCrafterEarlyAvailable;
+			return true; // Crafter is vanilla in 1.21+
 		}
 		
 		// Carpet Extra轻松放置协议修复

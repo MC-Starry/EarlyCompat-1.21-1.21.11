@@ -3,7 +3,7 @@ package chenjunfu2.earlycompat.mixin.PcaProtocolFix.Masa;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.plusls.MasaGadget.util.InventoryPreviewSyncDataUtil;
 import com.plusls.MasaGadget.util.PcaSyncProtocol;
-import net.chenjunfu2.block.entity.CrafterBlockEntity;
+import net.minecraft.block.entity.CrafterBlockEntity;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
 import org.spongepowered.asm.mixin.Mixin;

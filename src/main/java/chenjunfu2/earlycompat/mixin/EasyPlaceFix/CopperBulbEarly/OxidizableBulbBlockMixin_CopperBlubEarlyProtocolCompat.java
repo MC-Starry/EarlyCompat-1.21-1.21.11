@@ -1,7 +1,7 @@
 package chenjunfu2.earlycompat.mixin.EasyPlaceFix.CopperBulbEarly;
 
 import chenjunfu2.earlycompat.util.BlockProtocolStateAdapter;
-import com.chenjunfu2.block.OxidizableBulbBlock;
+import net.minecraft.block.OxidizableBulbBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.item.ItemPlacementContext;
 import org.jetbrains.annotations.NotNull;

@@ -3,7 +3,7 @@ package chenjunfu2.earlycompat.mixin.EasyPlaceFix.CrafterEarly;
 import chenjunfu2.earlycompat.config.EarlyCompatConfigs;
 import chenjunfu2.earlycompat.util.BlockProtocolStateAdapter;
 import chenjunfu2.earlycompat.util.ItemStackProtocolDataAdapter;
-import net.chenjunfu2.block.CrafterBlock;
+import net.minecraft.block.CrafterBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.enums.JigsawOrientation;
 import net.minecraft.item.ItemPlacementContext;
