@@ -3,7 +3,7 @@ package chenjunfu2.earlycompat.util;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.item.ItemPlacementContext;
-import net.minecraft.state.property.DirectionProperty;
+import net.minecraft.state.property.EnumProperty;
 import net.minecraft.state.property.Property;
 import net.minecraft.util.math.Direction;
 import org.jetbrains.annotations.Nullable;
@@ -37,7 +37,7 @@ public class BlockPlacer
 			}
 			
 			//默认协议
-			DirectionProperty directionProperty = getFirstDirectionProperty(blockState2);
+			EnumProperty<Direction> directionProperty = getFirstDirectionProperty(blockState2);
 			if(directionProperty != null)
 			{
 				int facingIndex = (protocolValue & 0b0000_0011) + 2;//6方向，facing从2开始
@@ -75,16 +75,17 @@ public class BlockPlacer
 		return blockState;
 	}
 	
-	public static @Nullable DirectionProperty getFirstDirectionProperty(BlockState state)
+	@SuppressWarnings("unchecked")
+	public static @Nullable EnumProperty<Direction> getFirstDirectionProperty(BlockState state)
 	{
 		for(Property<?> prop : state.getProperties())
 		{
-			if (prop instanceof DirectionProperty)
+			if (prop instanceof EnumProperty<?>)
 			{
-				return (DirectionProperty)prop;
+				return (EnumProperty<Direction>)prop;
 			}
 		}
-		
+
 		return null;
 	}
 }
