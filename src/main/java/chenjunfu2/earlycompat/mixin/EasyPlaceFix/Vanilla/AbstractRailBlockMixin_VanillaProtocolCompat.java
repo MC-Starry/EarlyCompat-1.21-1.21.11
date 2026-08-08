@@ -1,6 +1,7 @@
 package chenjunfu2.earlycompat.mixin.EasyPlaceFix.Vanilla;
 
 import chenjunfu2.earlycompat.accessor.PlaceStateAccessor;
+import chenjunfu2.earlycompat.config.LitematicaEarlyCompatConfigs;
 import net.minecraft.block.AbstractRailBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.util.math.BlockPos;
@@ -21,26 +22,20 @@ public abstract class AbstractRailBlockMixin_VanillaProtocolCompat
 	)
     private void cancelUpdate(World world, BlockPos pos, BlockState state, boolean forceUpdate, CallbackInfoReturnable<BlockState> cir)
 	{
-    	//不执行更新，当前必须当前是轻松放置的状态
-		if(!(state.getBlock().asItem() instanceof PlaceStateAccessor blockItemPlaceStateAccessor))
+		// 检查铁轨不更新配置（直接读 Litematica 配置 + PlaceStateAccessor 标记）
+		boolean configNoUpdate = LitematicaEarlyCompatConfigs.EASY_PLACE_RAIL_BLOCK_NO_SHAPE_UPDATE.getBooleanValue();
+		boolean placeFlagNoUpdate = false;
+
+		if(state.getBlock().asItem() instanceof PlaceStateAccessor blockItemPlaceStateAccessor)
 		{
-			return;//首先必须要是PlaceStateAccessor
+			placeFlagNoUpdate = blockItemPlaceStateAccessor.earlycompat$isEasyPlaceState()
+				&& blockItemPlaceStateAccessor.earlycompat$hasPlaceFlag(PlaceStateAccessor.easyPlaceRailBlockNoShapeUpdate);
 		}
-		
-		//然后获取轻松放置状态
-		if(!blockItemPlaceStateAccessor.earlycompat$isEasyPlaceState())
+
+		if(configNoUpdate || placeFlagNoUpdate)
 		{
-			return;//当前不是轻松放置，跳过
+			cir.setReturnValue(state);
+			cir.cancel();
 		}
-		
-		//检测state
-		if(!blockItemPlaceStateAccessor.earlycompat$hasPlaceFlag(PlaceStateAccessor.easyPlaceRailBlockNoShapeUpdate))
-		{
-			return;//没有打开铁轨不更新，跳过
-		}
-		
-		//直接返回原始state，啥都不做，跳过更新
-		cir.setReturnValue(state);
-		cir.cancel();
     }
 }
