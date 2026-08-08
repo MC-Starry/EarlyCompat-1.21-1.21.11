@@ -19,6 +19,9 @@ public class EarlyCompat implements ModInitializer
 	// Rail no-update flag — set by client config, read by server mixin
 	public static boolean EASY_PLACE_RAIL_NO_UPDATE = true;
 
+	// Set by WorldUtilsMixin when Litematica easy place is actively placing
+	public static volatile boolean IS_EASY_PLACING = false;
+
 	@Override
 	public void onInitialize()
 	{
