@@ -31,7 +31,7 @@ dependencies {
 	modImplementation "me.fallenbreath:fanetlib:${project.fanetlib_version}"
 
 	// Place 1.21-compatible mod jars in libs/ and uncomment:
-	// modCompileOnly fileTree(dir: 'libs', include: ['*.jar'])
+	modCompileOnly fileTree(dir: 'libs', include: ['*.jar'])
 }
 
 processResources {
