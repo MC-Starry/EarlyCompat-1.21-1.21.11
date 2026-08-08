@@ -40,10 +40,12 @@ public abstract class BlockItemMixin_VanillaProtocolCompat implements PlaceState
 	private BlockState decodeProtocolState(BlockItem instance, ItemPlacementContext context, Operation<BlockState> original)
 	{
 		BlockState state = original.call(instance, context);
-		if(state != null && isProtocol(getRelativeHitX(context.getHitPos(), context.getBlockPos())))
+		double hitX = getRelativeHitX(context.getHitPos(), context.getBlockPos());
+		if(state != null && isProtocol(hitX))
 		{
 			BlockState decoded = BlockPlacer.alternativeBlockPlacement(state.getBlock(), state.getBlock(), null, context);
 			if(decoded != null) {
+				EarlyCompat.LOGGER.info("[BlockItem] Decoded: {} -> {} (hitX={})", state, decoded, hitX);
 				return decoded;
 			}
 		}
