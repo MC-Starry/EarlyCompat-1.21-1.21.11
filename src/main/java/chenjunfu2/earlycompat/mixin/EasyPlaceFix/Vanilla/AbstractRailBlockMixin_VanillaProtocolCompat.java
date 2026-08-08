@@ -25,8 +25,7 @@ public abstract class AbstractRailBlockMixin_VanillaProtocolCompat
 		// Server thread reads it here — works in single-player integrated server
 		if(EarlyCompat.EASY_PLACE_RAIL_NO_UPDATE && EarlyCompat.IS_EASY_PLACING)
 		{
-			EarlyCompat.IS_EASY_PLACING = false; // one-shot, reset after first use
-			EarlyCompat.LOGGER.info("[RailMixin] EasyPlace active, blocking rail update at {}", pos);
+			EarlyCompat.LOGGER.debug("[RailMixin] EasyPlace active, blocking rail update at {}", pos);
 			cir.setReturnValue(state);
 			cir.cancel();
 		}
