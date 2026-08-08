@@ -198,10 +198,10 @@ public class MixinPlugin implements IMixinConfigPlugin
 			return isMalilibAvailable; // Crafter is vanilla
 		}
 
-		// 原版协议实现
+		// 原版协议实现 — 网络层已在,无需 Litematica/CarpetExtra 也可独立工作
 		if(mixinClassName.endsWith("_VanillaProtocolCompat"))
 		{
-			return isLitematicaAvailable || isCarpetExtraAvailable;
+			return true;
 		}
 
 		// 铜灯协议 — vanilla in 1.21+
