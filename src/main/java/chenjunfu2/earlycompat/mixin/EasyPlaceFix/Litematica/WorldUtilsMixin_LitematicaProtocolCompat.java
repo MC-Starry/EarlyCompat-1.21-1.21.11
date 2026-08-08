@@ -1,5 +1,6 @@
 package chenjunfu2.earlycompat.mixin.EasyPlaceFix.Litematica;
 
+import chenjunfu2.earlycompat.EarlyCompat;
 import chenjunfu2.earlycompat.accessor.VerticallyAttachableBlockItemAccessor;
 import chenjunfu2.earlycompat.network.EarlyCompatS2ClientHandler;
 import chenjunfu2.earlycompat.util.BlockPlacer;
@@ -147,8 +148,8 @@ public abstract class WorldUtilsMixin_LitematicaProtocolCompat
 	)
 	private static MinecraftClient onHandleEasyPlace(MinecraftClient mc)
 	{
-		// Hook into sakura fork's easy place entry point
-		// The actual protocol encoding is done in applyCarpetProtocolHitVec above
+		// Signal that easy place is active — rail mixin reads this on server thread
+		EarlyCompat.IS_EASY_PLACING = true;
 		return mc;
 	}
 
@@ -159,6 +160,7 @@ public abstract class WorldUtilsMixin_LitematicaProtocolCompat
 	)
 	private static void afterHandleEasyPlace(MinecraftClient mc, CallbackInfoReturnable<Boolean> cir)
 	{
+		EarlyCompat.IS_EASY_PLACING = false;
 		if(EASY_PLACE_V2_PROTOCOL_EXTRA.getBooleanValue())
 		{
 			WorldUtils.setEasyPlaceLastPickBlockTime();
