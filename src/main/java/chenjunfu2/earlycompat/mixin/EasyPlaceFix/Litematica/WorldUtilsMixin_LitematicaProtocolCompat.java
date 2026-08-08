@@ -48,8 +48,12 @@ public abstract class WorldUtilsMixin_LitematicaProtocolCompat
 	)
 	private static void replaceExtraProtocol(BlockPos pos, BlockState state, Vec3d hitVecIn, CallbackInfoReturnable<Vec3d> cir)
 	{
+		EarlyCompat.LOGGER.info("[Protocol] applyCarpetProtocolHitVec called for {} at {}", state.getBlock(), pos);
 		if(!EarlyCompatS2ClientHandler.isServerSupportsExtraProtocol() || !EASY_PLACE_V2_PROTOCOL_EXTRA.getBooleanValue())
 		{
+			EarlyCompat.LOGGER.info("[Protocol] Skipped: serverSupport={} configExtra={}",
+				EarlyCompatS2ClientHandler.isServerSupportsExtraProtocol(),
+				EASY_PLACE_V2_PROTOCOL_EXTRA.getBooleanValue());
 			return;
 		}
 
