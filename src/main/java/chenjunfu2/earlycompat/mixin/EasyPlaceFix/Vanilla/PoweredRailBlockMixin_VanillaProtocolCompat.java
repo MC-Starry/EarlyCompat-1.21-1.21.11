@@ -31,7 +31,7 @@ public abstract class PoweredRailBlockMixin_VanillaProtocolCompat implements Blo
 	@Override
 	public @Nullable BlockState earlycompat$fromProtocolValue(int extraProtocolValue, BlockState fromState, ItemPlacementContext context)
 	{
-		int shapeOrdinal = (extraProtocolValue & 0b0000_0111) % 10;//0~5 6种状态
+		int shapeOrdinal = (extraProtocolValue & 0b0000_0111) % 6;//0~5 6种状态 (powered rail only)
 		boolean noUpdate = (extraProtocolValue & 0b0000_1000) == 0b0000_1000;
 		
 		if(noUpdate && (fromState.getBlock().asItem() instanceof PlaceStateAccessor placeStateAccessor))
