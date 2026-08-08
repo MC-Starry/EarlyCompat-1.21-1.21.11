@@ -11,8 +11,8 @@ import net.fabricmc.api.Environment;
 import net.minecraft.inventory.Inventory;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.ItemStack;
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.nbt.NbtCompound;
-import net.minecraft.nbt.NbtElement;
 import net.minecraft.util.collection.DefaultedList;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -42,11 +42,12 @@ public abstract class RenderUtilsMixin_MalilibCrafterEarlyCompat
 			return original.call(items);
 		}
 		
-		NbtCompound tagBlockEntity = stack.getSubNbt("BlockEntityTag");
-		if (tagBlockEntity == null)
+		var blockEntityData = stack.get(DataComponentTypes.BLOCK_ENTITY_DATA);
+		if (blockEntityData == null)
 		{
 			return original.call(items);
 		}
+		NbtCompound tagBlockEntity = blockEntityData.copyNbt();
 
 		return new CrafterSimpleInventory(items, tagBlockEntity);
 	}

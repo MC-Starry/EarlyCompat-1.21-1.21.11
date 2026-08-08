@@ -41,7 +41,21 @@
     "EasyPlaceFix.Vanilla.WallRedstoneTorchBlockMixin_VanillaProtocolCompat",
     "PcaProtocolFix.Vanilla.ChiseledBookshelfBlockEntityMixin_VanillaBugFix"
   ],
-  "client": [],
+  "client": [
+    "EasyPlaceFix.Litematica.ConfigGuiTabMixin_LitematicaProtocolCompat",
+    "EasyPlaceFix.Litematica.ConfigsMixin_LitematicaProtocolCompat",
+    "EasyPlaceFix.Litematica.EarlyCompatConfigsMixin_LitematicaProtocolCompat",
+    "EasyPlaceFix.Litematica.GuiConfigsMixin_LitematicaProtocolCompat",
+    "EasyPlaceFix.Litematica.GuiRenderLayerMixin_LitematicaProtocolCompat",
+    "EasyPlaceFix.Litematica.PlacementHandlerMixin_LitematicaProtocolCompat",
+    "EasyPlaceFix.Litematica.WorldUtilsMixin_LitematicaProtocolCompat",
+    "InventoryPreviewFix.Malilib.InventoryOverlayMixin_MalilibCrafterEarlyCompat",
+    "InventoryPreviewFix.Malilib.InventoryOverlayMixin_MalilibVanillaCompat",
+    "InventoryPreviewFix.Malilib.InventoryRenderTypeMixin_MalilibVanillaCompat",
+    "InventoryPreviewFix.Malilib.InventoryUtilsMixin_MalilibVanillaCompat",
+    "InventoryPreviewFix.Malilib.RenderUtilsMixin_MalilibCrafterEarlyCompat",
+    "InventoryPreviewFix.Malilib.RenderUtilsMixin_MalilibVanillaCompat"
+  ],
   "injectors": {
     "defaultRequire": 1
   },
