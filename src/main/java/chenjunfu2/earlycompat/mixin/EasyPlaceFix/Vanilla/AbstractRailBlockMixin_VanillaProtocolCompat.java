@@ -1,7 +1,6 @@
 package chenjunfu2.earlycompat.mixin.EasyPlaceFix.Vanilla;
 
 import chenjunfu2.earlycompat.EarlyCompat;
-import chenjunfu2.earlycompat.accessor.PlaceStateAccessor;
 import net.minecraft.block.AbstractRailBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.util.math.BlockPos;
@@ -22,15 +21,11 @@ public abstract class AbstractRailBlockMixin_VanillaProtocolCompat
 	)
 	private void cancelUpdate(World world, BlockPos pos, BlockState state, boolean forceUpdate, CallbackInfoReturnable<BlockState> cir)
 	{
-		// Always prevent rail shape updates when config is on
 		if(EarlyCompat.EASY_PLACE_RAIL_NO_UPDATE)
 		{
-			// Also verify easy place is active via static flag
-			if(state.getBlock().asItem() instanceof PlaceStateAccessor pa && pa.earlycompat$isEasyPlaceState())
-			{
-				cir.setReturnValue(state);
-				cir.cancel();
-			}
+			EarlyCompat.LOGGER.info("[RailMixin] Blocking rail shape update at {}", pos);
+			cir.setReturnValue(state);
+			cir.cancel();
 		}
 	}
 }
