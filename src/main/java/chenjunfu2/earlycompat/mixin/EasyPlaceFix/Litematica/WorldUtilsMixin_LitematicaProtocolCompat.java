@@ -6,25 +6,16 @@ import chenjunfu2.earlycompat.network.EarlyCompatS2ClientHandler;
 import chenjunfu2.earlycompat.util.BlockPlacer;
 import chenjunfu2.earlycompat.util.BlockProtocolStateAdapter;
 import chenjunfu2.earlycompat.util.ItemStackProtocolDataAdapter;
-import chenjunfu2.earlycompat.util.MultiStageBlockProtocolStateAdapter;
 import com.llamalad7.mixinextras.sugar.Local;
-import fi.dy.masa.litematica.util.EasyPlaceProtocol;
 import fi.dy.masa.litematica.util.WorldUtils;
 import net.fabricmc.api.EnvType;import net.fabricmc.api.Environment;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
-import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.item.ItemStack;
 import net.minecraft.item.VerticallyAttachableBlockItem;
 import net.minecraft.state.property.DirectionProperty;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.Hand;
-import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Vec3d;
-import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -38,7 +29,21 @@ import static chenjunfu2.earlycompat.util.EasyPlaceExtraProtocolHelper.*;
 @Environment(EnvType.CLIENT)
 public abstract class WorldUtilsMixin_LitematicaProtocolCompat
 {
-	// ============ applyCarpetProtocolHitVec hooks (works in sakura fork) ============
+	// ============ applyPlacementProtocolV3 — sakura fork primary protocol method ============
+
+	@Inject
+	(
+		method = "applyPlacementProtocolV3(Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/BlockState;Lnet/minecraft/util/math/Vec3d;)Lnet/minecraft/util/math/Vec3d;",
+		cancellable = true,
+		at = @At(value = "HEAD")
+	)
+	private static void protocolV3Replace(BlockPos pos, BlockState state, Vec3d hitVecIn, CallbackInfoReturnable<Vec3d> cir)
+	{
+		EarlyCompat.LOGGER.info("[ProtocolV3] called for {} at {}", state.getBlock(), pos);
+		applyProtocol(pos, state, hitVecIn, cir);
+	}
+
+	// ============ applyCarpetProtocolHitVec — fallback ============
 
 	@Inject
 	(
@@ -46,9 +51,16 @@ public abstract class WorldUtilsMixin_LitematicaProtocolCompat
 		cancellable = true,
 		at = @At(value = "HEAD")
 	)
-	private static void replaceExtraProtocol(BlockPos pos, BlockState state, Vec3d hitVecIn, CallbackInfoReturnable<Vec3d> cir)
+	private static void protocolCarpetReplace(BlockPos pos, BlockState state, Vec3d hitVecIn, CallbackInfoReturnable<Vec3d> cir)
 	{
-		EarlyCompat.LOGGER.info("[Protocol] applyCarpetProtocolHitVec called for {} at {}", state.getBlock(), pos);
+		EarlyCompat.LOGGER.info("[ProtocolCarpet] called for {} at {}", state.getBlock(), pos);
+		applyProtocol(pos, state, hitVecIn, cir);
+	}
+
+	// ============ shared protocol encoding ============
+
+	private static void applyProtocol(BlockPos pos, BlockState state, Vec3d hitVecIn, CallbackInfoReturnable<Vec3d> cir)
+	{
 		if(!EarlyCompatS2ClientHandler.isServerSupportsExtraProtocol() || !EASY_PLACE_V2_PROTOCOL_EXTRA.getBooleanValue())
 		{
 			EarlyCompat.LOGGER.info("[Protocol] Skipped: serverSupport={} configExtra={}",
@@ -58,13 +70,11 @@ public abstract class WorldUtilsMixin_LitematicaProtocolCompat
 		}
 
 		Block block = state.getBlock();
-
 		int wallProtocolValue = 0;
 		boolean isWallBlock = false;
 		if(block.asItem() instanceof VerticallyAttachableBlockItem verticallyAttachableBlockItem)
 		{
 			isWallBlock = true;
-
 			if(block.equals(((VerticallyAttachableBlockItemAccessor)verticallyAttachableBlockItem).esrlycompat$getWallBlock()))
 			{
 				DirectionProperty dir = BlockPlacer.getFirstDirectionProperty(state);
@@ -88,29 +98,22 @@ public abstract class WorldUtilsMixin_LitematicaProtocolCompat
 		}
 
 		if(blockProtocolStateAdapter.earlycompat$getProtocolType() != BlockProtocolStateAdapter.ProtocolType.REPLACE)
-		{
 			return;
-		}
 
 		int protocolRawValue = blockProtocolStateAdapter.earlycompat$toProtocolValue(0, state);
 		Vec3d returnValue;
 		if(isWallBlock)
 		{
 			if((wallProtocolValue & 0b0000_0001) == 0b0000_0001)
-			{
 				protocolRawValue = (protocolRawValue << 3) | (wallProtocolValue & 0b0000_0111);
-			}
 			else
-			{
 				protocolRawValue <<= 1;
-			}
 			returnValue = encodeProtocolValueToHitVecX(protocolRawValue, hitVecIn);
 		}
 		else
 		{
 			returnValue = encodeExtraProtocolValueToHitVecX(protocolRawValue, hitVecIn);
 		}
-
 		cir.setReturnValue(returnValue);
 		cir.cancel();
 	}
@@ -124,25 +127,15 @@ public abstract class WorldUtilsMixin_LitematicaProtocolCompat
 	private static int addExtraProtocol(int protocolValue, @Local(name = "state") BlockState state)
 	{
 		if(!EarlyCompatS2ClientHandler.isServerSupportsExtraProtocol() || !EASY_PLACE_V2_PROTOCOL_EXTRA.getBooleanValue())
-		{
 			return protocolValue;
-		}
-
 		if(!(state.getBlock() instanceof BlockProtocolStateAdapter blockProtocolStateAdapter))
-		{
 			return protocolValue;
-		}
-
 		if(blockProtocolStateAdapter.earlycompat$getProtocolType() != BlockProtocolStateAdapter.ProtocolType.ADDED)
-		{
 			return protocolValue;
-		}
-
-		int newProtocolValue = addExtraProtocolBit(blockProtocolStateAdapter.earlycompat$toProtocolValue(protocolValue, state));
-		return newProtocolValue;
+		return addExtraProtocolBit(blockProtocolStateAdapter.earlycompat$toProtocolValue(protocolValue, state));
 	}
 
-	// ============ handleEasyPlace hooks (sakura fork main flow) ============
+	// ============ handleEasyPlace hooks (sets IS_EASY_PLACING for rail mixin) ============
 
 	@ModifyVariable
 	(
@@ -152,7 +145,6 @@ public abstract class WorldUtilsMixin_LitematicaProtocolCompat
 	)
 	private static MinecraftClient onHandleEasyPlace(MinecraftClient mc)
 	{
-		// Signal that easy place is active — rail mixin reads this on server thread
 		EarlyCompat.IS_EASY_PLACING = true;
 		return mc;
 	}
@@ -165,9 +157,5 @@ public abstract class WorldUtilsMixin_LitematicaProtocolCompat
 	private static void afterHandleEasyPlace(MinecraftClient mc, CallbackInfoReturnable<Boolean> cir)
 	{
 		EarlyCompat.IS_EASY_PLACING = false;
-		if(EASY_PLACE_V2_PROTOCOL_EXTRA.getBooleanValue())
-		{
-			WorldUtils.setEasyPlaceLastPickBlockTime();
-		}
 	}
 }
