@@ -7,6 +7,7 @@
     "EasyPlaceFix.Vanilla.AbstractRailBlockMixin_VanillaProtocolCompat",
     "EasyPlaceFix.Vanilla.BannerBlockMixin_VanillaProtocolCompat",
     "EasyPlaceFix.Vanilla.BellBlockMixin_VanillaProtocolCompat",
+    "EasyPlaceFix.Vanilla.BlockItemMixin_VanillaProtocolCompat",
     "EasyPlaceFix.Vanilla.CampfireBlockMixin_VanillaProtocolCompat",
     "EasyPlaceFix.Vanilla.CandleBlockMixin_VanillaProtocolCompat",
     "EasyPlaceFix.Vanilla.CommandBlockMixin_VanillaProtocolCompat",
@@ -40,8 +41,7 @@
     "EasyPlaceFix.Vanilla.WallRedstoneTorchBlockMixin_VanillaProtocolCompat",
     "PcaProtocolFix.Vanilla.ChiseledBookshelfBlockEntityMixin_VanillaBugFix"
   ],
-  "client": [
-  ],
+  "client": [],
   "injectors": {
     "defaultRequire": 1
   },
