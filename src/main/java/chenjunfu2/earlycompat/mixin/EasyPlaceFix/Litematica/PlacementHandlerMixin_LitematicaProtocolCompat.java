@@ -48,6 +48,13 @@ public abstract class PlacementHandlerMixin_LitematicaProtocolCompat
 
 		Block block = state.getBlock();
 		double relativeHitX = getRelativeHitX(context.getHitVec(), context.getPos());
+
+		// MUST check isProtocol first — normal placement hitX < 2.0 produces garbage values
+		if(!isProtocol(relativeHitX))
+		{
+			return;
+		}
+
 		int protocolValue = decodeProtocolValueFromHitDim(relativeHitX);
 		EarlyCompat.LOGGER.info("[Placement] protocolValue={} isExtra={} isAdapter={}",
 			protocolValue, isExtraProtocol(protocolValue),
