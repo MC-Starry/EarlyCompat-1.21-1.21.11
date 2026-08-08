@@ -4,15 +4,9 @@
   "compatibilityLevel": "JAVA_17",
   "plugin": "chenjunfu2.earlycompat.mixin.MixinPlugin",
   "mixins": [
-    "EasyPlaceFix.CarpetExtra.BlockPlacerMixin_CarpetExtraProtocolCompat",
-    "EasyPlaceFix.CarpetExtra.CarpetExtraSettingsAccessorMixin_CarpetExtraProtocolCompat",
-    "EasyPlaceFix.CopperBulbEarly.BulbBlockMixin_CopperBlubEarlyProtocolCompat",
-    "EasyPlaceFix.CopperBulbEarly.OxidizableBulbBlockMixin_CopperBlubEarlyProtocolCompat",
-    "EasyPlaceFix.CrafterEarly.CrafterBlockMixin_CrafterEarlyProtocolCompat",
     "EasyPlaceFix.Vanilla.AbstractRailBlockMixin_VanillaProtocolCompat",
     "EasyPlaceFix.Vanilla.BannerBlockMixin_VanillaProtocolCompat",
     "EasyPlaceFix.Vanilla.BellBlockMixin_VanillaProtocolCompat",
-    "EasyPlaceFix.Vanilla.BlockItemMixin_VanillaProtocolCompat",
     "EasyPlaceFix.Vanilla.CampfireBlockMixin_VanillaProtocolCompat",
     "EasyPlaceFix.Vanilla.CandleBlockMixin_VanillaProtocolCompat",
     "EasyPlaceFix.Vanilla.CommandBlockMixin_VanillaProtocolCompat",
@@ -41,39 +35,17 @@
     "EasyPlaceFix.Vanilla.StructureBlockMixin_VanillaProtocolCompat",
     "EasyPlaceFix.Vanilla.TrapdoorBlockMixin_VanillaProtocolCompat",
     "EasyPlaceFix.Vanilla.TurtleEggBlockMixin_VanillaProtocolCompat",
-    "EasyPlaceFix.Vanilla.VerticallyAttachableBlockItemMixin_VanillaProtocolCompat",
     "EasyPlaceFix.Vanilla.VineBlockMixin_VanillaProtocolCompat",
     "EasyPlaceFix.Vanilla.WallMountedBlockMixin_VanillaProtocolCompat",
     "EasyPlaceFix.Vanilla.WallRedstoneTorchBlockMixin_VanillaProtocolCompat",
-    "PcaProtocolFix.Masa.InventoryPreviewSyncDataUtilMixin_MasaCrafterEarlyCompat",
-    "PcaProtocolFix.Masa.InventoryPreviewSyncDataUtilMixin_MasaDecoratedPotEarlyCompat",
-    "PcaProtocolFix.Masa.InventoryPreviewSyncDataUtilMixin_MasaVanillaCompat",
-    "PcaProtocolFix.Pca.ChiseledBookshelfBlockEntity_PcaVanillaCompat",
-    "PcaProtocolFix.Pca.CrafterBlockEntityMixin_PcaCrafterEarlyCompat",
-    "PcaProtocolFix.Pca.DecoratedPotBlockEntityMixin_PcaDecoratedPotEarlyCompat",
-    "PcaProtocolFix.Pca.JukeboxBlockEntityMixin_PcaVanillaCompat",
-    "PcaProtocolFix.Vanilla.ChiseledBookshelfBlockEntityMixin_VanillaBugFix",
-    "PcaProtocolFix.Vanilla.JukeboxBlockEntityMixin_VanillaBugFix"
+    "PcaProtocolFix.Vanilla.ChiseledBookshelfBlockEntityMixin_VanillaBugFix"
   ],
   "client": [
-    "EasyPlaceFix.Litematica.ConfigGuiTabMixin_LitematicaProtocolCompat",
-    "EasyPlaceFix.Litematica.ConfigsMixin_LitematicaProtocolCompat",
-    "EasyPlaceFix.Litematica.EarlyCompatConfigsMixin_LitematicaProtocolCompat",
-    "EasyPlaceFix.Litematica.GuiConfigsMixin_LitematicaProtocolCompat",
-    "EasyPlaceFix.Litematica.GuiRenderLayerMixin_LitematicaProtocolCompat",
-    "EasyPlaceFix.Litematica.PlacementHandlerMixin_LitematicaProtocolCompat",
-    "EasyPlaceFix.Litematica.WorldUtilsMixin_LitematicaProtocolCompat",
-    "InventoryPreviewFix.Malilib.InventoryOverlayMixin_MalilibCrafterEarlyCompat",
-    "InventoryPreviewFix.Malilib.InventoryOverlayMixin_MalilibVanillaCompat",
-    "InventoryPreviewFix.Malilib.InventoryRenderTypeMixin_MalilibVanillaCompat",
-    "InventoryPreviewFix.Malilib.InventoryUtilsMixin_MalilibVanillaCompat",
-    "InventoryPreviewFix.Malilib.RenderUtilsMixin_MalilibCrafterEarlyCompat",
-    "InventoryPreviewFix.Malilib.RenderUtilsMixin_MalilibVanillaCompat"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "overwrites": {
     "requireAnnotations": true
-	}
+  }
 }
