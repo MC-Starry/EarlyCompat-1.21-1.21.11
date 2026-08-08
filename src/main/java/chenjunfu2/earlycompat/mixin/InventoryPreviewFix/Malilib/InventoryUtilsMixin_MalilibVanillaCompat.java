@@ -4,9 +4,11 @@ import com.llamalad7.mixinextras.sugar.Local;
 import fi.dy.masa.malilib.util.InventoryUtils;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
+import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.util.collection.DefaultedList;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -83,7 +85,10 @@ public abstract class InventoryUtilsMixin_MalilibVanillaCompat
 		}
 		
 		DefaultedList<ItemStack> item = DefaultedList.of();
-		item.add(ItemStack.fromNbt(itemTag));
+		var world = MinecraftClient.getInstance().world;
+		if (world != null) {
+			ItemStack.fromNbt(world.getRegistryManager(), itemTag).ifPresent(item::add);
+		}
 		return item;
 	}
 	
