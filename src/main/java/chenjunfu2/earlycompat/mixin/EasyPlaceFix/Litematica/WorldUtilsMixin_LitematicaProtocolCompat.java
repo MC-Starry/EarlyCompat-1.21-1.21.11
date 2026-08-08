@@ -13,8 +13,9 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.item.VerticallyAttachableBlockItem;
-import net.minecraft.state.property.DirectionProperty;
+import net.minecraft.state.property.EnumProperty;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Vec3d;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -77,7 +78,7 @@ public abstract class WorldUtilsMixin_LitematicaProtocolCompat
 			isWallBlock = true;
 			if(block.equals(((VerticallyAttachableBlockItemAccessor)verticallyAttachableBlockItem).esrlycompat$getWallBlock()))
 			{
-				DirectionProperty dir = BlockPlacer.getFirstDirectionProperty(state);
+				EnumProperty<Direction> dir = BlockPlacer.getFirstDirectionProperty(state);
 				if(dir != null)
 				{
 					int facingIndex = state.get(dir).ordinal() - 2;
