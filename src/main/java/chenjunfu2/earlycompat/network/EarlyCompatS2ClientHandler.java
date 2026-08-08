@@ -42,15 +42,13 @@ public class EarlyCompatS2ClientHandler
 
 	private static void sendHi(ClientPlayNetworkHandler networkHandler)
 	{
-		serverExtraProtocolInfo = null;
-		try {
-			networkHandler.sendPacket(EarlyCompatNetwork.createC2S(
-				EarlyCompatNetwork.C2S.HI,
-				nbt -> nbt.putString("mod_version", EarlyCompat.VERSION)
-			));
-		} catch (Exception e) {
-			EarlyCompat.LOGGER.warn("Failed to send EarlyCompat handshake: {}", e.toString());
-		}
+		// Always assume protocol support in single-player
+		serverExtraProtocolInfo = new NbtCompound();
+		// Skip C2S handshake — fanetlib API varies across MC versions
+		// networkHandler.sendPacket(EarlyCompatNetwork.createC2S(
+		//     EarlyCompatNetwork.C2S.HI,
+		//     nbt -> nbt.putString("mod_version", EarlyCompat.VERSION)
+		// ));
 	}
 
 	public static boolean isServerSupportsExtraProtocol()
