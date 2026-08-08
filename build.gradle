@@ -25,8 +25,8 @@ dependencies {
 	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-	// fanetlib — network layer
-	modImplementation "me.fallenbreath:fanetlib:${project.fanetlib_version}"
+	// fanetlib — network layer (requires 1.21-compatible version, uncomment when available)
+	// modImplementation "me.fallenbreath:fanetlib:${project.fanetlib_version}"
 
 	// Mod jars in libs/ are currently 1.20.1 versions and cannot compile against 1.21.
 	// Replace with 1.21-compatible jars and uncomment mixins in earlycompat.mixins.json
