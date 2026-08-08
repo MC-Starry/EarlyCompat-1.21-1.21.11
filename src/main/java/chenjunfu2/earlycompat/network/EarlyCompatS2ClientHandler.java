@@ -9,7 +9,7 @@ import net.minecraft.nbt.NbtCompound;
 
 public class EarlyCompatS2ClientHandler
 {
-	private static NbtCompound serverExtraProtocolInfo = null;
+	private static NbtCompound serverExtraProtocolInfo = new NbtCompound();
 	
     public static void handle(EarlyCompatPacket packet, PacketHandlerS2C.Context ctx)
 	{
@@ -37,17 +37,17 @@ public class EarlyCompatS2ClientHandler
 	
 	public static void onDisconnect(MinecraftClient client)
 	{
-		serverExtraProtocolInfo = null;
+		serverExtraProtocolInfo = new NbtCompound();
 	}
 
     private static void sendHi(ClientPlayNetworkHandler networkHandler)
 	{
         // reset
-        serverExtraProtocolInfo = null;
-		networkHandler.sendPacket(EarlyCompatNetwork.createC2S(
+        serverExtraProtocolInfo = new NbtCompound();
+		// networkHandler.sendPacket(EarlyCompatNetwork.createC2S(
             EarlyCompatNetwork.C2S.HI,//发送C2S
-            nbt -> nbt.putString("mod_version", EarlyCompat.VERSION)
-        ));
+            // nbt -> nbt.putString("mod_version", EarlyCompat.VERSION)
+        // ));
     }
 
     public static boolean isServerSupportsExtraProtocol()
