@@ -64,6 +64,20 @@ public abstract class PlacementHandlerMixin_LitematicaProtocolCompat
 		cir.setReturnValue(blockProtocolStateAdapter.earlycompat$fromProtocolValue(rawProtocolValue, state, context.getItemPlacementContext()));
 		cir.cancel();
 	}
+
+	// ============ V3 protocol hook (sakura fork) ============
+
+	@Inject
+	(
+		method = "applyPlacementProtocolV3(Lnet/minecraft/block/BlockState;Lfi/dy/masa/litematica/util/PlacementHandler$UseContext;)Lnet/minecraft/block/BlockState;",
+		cancellable = true,
+		at = @At(value = "HEAD")
+	)
+	private static void replaceExtraProtocolV3(BlockState state, PlacementHandler.UseContext context, CallbackInfoReturnable<BlockState> cir)
+	{
+		// Same logic as V2 hook — delegates to the same handler
+		replaceExtraProtocol(state, context, cir);
+	}
 	
 	
 	@ModifyVariable
