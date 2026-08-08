@@ -1,5 +1,6 @@
 package chenjunfu2.earlycompat.mixin.EasyPlaceFix.Litematica;
 
+import chenjunfu2.earlycompat.EarlyCompat;
 import chenjunfu2.earlycompat.network.EarlyCompatS2ClientHandler;
 import chenjunfu2.earlycompat.util.BlockProtocolStateAdapter;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -34,34 +35,44 @@ public abstract class PlacementHandlerMixin_LitematicaProtocolCompat
 	)
 	private static void replaceExtraProtocol(BlockState state, PlacementHandler.UseContext context, CallbackInfoReturnable<BlockState> cir)
 	{
-		if(!EarlyCompatS2ClientHandler.isServerSupportsExtraProtocol() || !EASY_PLACE_V2_PROTOCOL_EXTRA.getBooleanValue())//当前服务器未开启扩展协议或客户端没开启扩展协议
+		EarlyCompat.LOGGER.info("[Placement] Decode check: block={} serverSupport={} config={} hitX={}",
+			state.getBlock(),
+			EarlyCompatS2ClientHandler.isServerSupportsExtraProtocol(),
+			EASY_PLACE_V2_PROTOCOL_EXTRA.getBooleanValue(),
+			getRelativeHitX(context.getHitVec(), context.getPos()));
+
+		if(!EarlyCompatS2ClientHandler.isServerSupportsExtraProtocol() || !EASY_PLACE_V2_PROTOCOL_EXTRA.getBooleanValue())
 		{
 			return;
 		}
-		
+
 		Block block = state.getBlock();
 		double relativeHitX = getRelativeHitX(context.getHitVec(), context.getPos());
-		
-		//最低bit0留给浮点误差兼容，protocolValue已进行摘除处理
 		int protocolValue = decodeProtocolValueFromHitDim(relativeHitX);
+		EarlyCompat.LOGGER.info("[Placement] protocolValue={} isExtra={} isAdapter={}",
+			protocolValue, isExtraProtocol(protocolValue),
+			block instanceof BlockProtocolStateAdapter);
+
 		if(!isExtraProtocol(protocolValue))
 		{
-			return;//不是扩展协议
+			return;
 		}
-		
-		//只处理扩展协议内已知的方块
+
 		if(!(block instanceof BlockProtocolStateAdapter blockProtocolStateAdapter))
 		{
-			return;//不是已知方块，跳过处理，有可能是其它mixin的协议
+			return;
 		}
-		
+
 		if(blockProtocolStateAdapter.earlycompat$getProtocolType() != BlockProtocolStateAdapter.ProtocolType.REPLACE)
 		{
-			return;//如果不是替换模式，那么什么也不做
+			return;
 		}
-		
+
 		int rawProtocolValue = extraProtocolValueToRawProtocolValue(protocolValue);
-		cir.setReturnValue(blockProtocolStateAdapter.earlycompat$fromProtocolValue(rawProtocolValue, state, context.getItemPlacementContext()));
+		BlockState newState = blockProtocolStateAdapter.earlycompat$fromProtocolValue(rawProtocolValue, state, context.getItemPlacementContext());
+		EarlyCompat.LOGGER.info("[Placement] Decoding: rawProtocol={} oldState={} newState={}",
+			rawProtocolValue, state, newState);
+		cir.setReturnValue(newState);
 		cir.cancel();
 	}
 
