@@ -70,7 +70,7 @@ public abstract class InventoryOverlayMixin_MalilibCrafterEarlyCompat
 	}
 	
 	@Unique
-	private static final Identifier earlycompat$CRAFTER_DISABLED_SLOT_TEXTURE = new Identifier("textures/gui/container/crafter/disabled_slot.png");
+	private static final Identifier earlycompat$CRAFTER_DISABLED_SLOT_TEXTURE = Identifier.of("minecraft", "textures/gui/container/crafter/disabled_slot.png");
 	
 	@Inject
 	(
