@@ -28,23 +28,39 @@ public abstract class PlacementHandlerMixin_LitematicaProtocolCompat
 	)
 	private static void earlyCompatDecode(BlockState state, PlacementHandler.UseContext context, CallbackInfoReturnable<BlockState> cir)
 	{
-		if(!EarlyCompatS2ClientHandler.isServerSupportsExtraProtocol() || !EASY_PLACE_V2_PROTOCOL_EXTRA.getBooleanValue())
-			return;
-
 		Block block = state.getBlock();
 		double relativeHitX = getRelativeHitX(context.getHitVec(), context.getPos());
-		if(!isProtocol(relativeHitX)) return;
+
+		EarlyCompat.LOGGER.info("[Placement] Decode check: block={} hitX={} config={}",
+			block, relativeHitX, EASY_PLACE_V2_PROTOCOL_EXTRA.getBooleanValue());
+
+		if(!EASY_PLACE_V2_PROTOCOL_EXTRA.getBooleanValue())
+			return;
+
+		if(!isProtocol(relativeHitX)) {
+			EarlyCompat.LOGGER.info("[Placement] Not protocol: hitX={}", relativeHitX);
+			return;
+		}
 
 		int protocolValue = decodeProtocolValueFromHitDim(relativeHitX);
-		if(!isExtraProtocol(protocolValue)) return;
+		if(!isExtraProtocol(protocolValue)) {
+			EarlyCompat.LOGGER.info("[Placement] Not extra protocol: {}", protocolValue);
+			return;
+		}
 
-		if(!(block instanceof BlockProtocolStateAdapter adapter)) return;
-		if(adapter.earlycompat$getProtocolType() != BlockProtocolStateAdapter.ProtocolType.REPLACE) return;
+		if(!(block instanceof BlockProtocolStateAdapter adapter)) {
+			EarlyCompat.LOGGER.info("[Placement] Not adapter: {}", block);
+			return;
+		}
+		if(adapter.earlycompat$getProtocolType() != BlockProtocolStateAdapter.ProtocolType.REPLACE) {
+			EarlyCompat.LOGGER.info("[Placement] Not REPLACE type: {}", block);
+			return;
+		}
 
 		int rawProtocolValue = extraProtocolValueToRawProtocolValue(protocolValue);
 		BlockState newState = adapter.earlycompat$fromProtocolValue(rawProtocolValue, state, context.getItemPlacementContext());
 		if(newState != null) {
-			EarlyCompat.LOGGER.info("[PlacementV2] Decoded protocol for {}", block);
+			EarlyCompat.LOGGER.info("[Placement] DECODED {} from={} to={}", block, state, newState);
 			cir.setReturnValue(newState);
 			cir.cancel();
 		}
