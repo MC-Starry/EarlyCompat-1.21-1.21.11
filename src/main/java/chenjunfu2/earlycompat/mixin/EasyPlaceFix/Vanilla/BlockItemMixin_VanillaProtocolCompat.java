@@ -53,7 +53,7 @@ public abstract class BlockItemMixin_VanillaProtocolCompat implements PlaceState
 					int rawValue = extraProtocolValueToRawProtocolValue(protocolValue);
 					BlockState decoded = adapter.earlycompat$fromProtocolValue(rawValue, state.getBlock().getPlacementState(context), context);
 					if(decoded != null) {
-						EarlyCompat.LOGGER.info("[BlockItem] Direct decode: {} -> {} (raw={} hitX={})", state, decoded, rawValue, hitX);
+						EarlyCompat.LOGGER.debug("[BlockItem] Direct decode: {} -> {} (raw={} hitX={})", state, decoded, rawValue, hitX);
 						return decoded;
 					}
 				}
