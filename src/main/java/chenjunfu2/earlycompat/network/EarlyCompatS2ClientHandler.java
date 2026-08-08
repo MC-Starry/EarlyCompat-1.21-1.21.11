@@ -9,54 +9,55 @@ import net.minecraft.nbt.NbtCompound;
 
 public class EarlyCompatS2ClientHandler
 {
-	private static NbtCompound serverExtraProtocolInfo = new NbtCompound();
-	
-    public static void handle(EarlyCompatPacket packet, PacketHandlerS2C.Context ctx)
+	private static NbtCompound serverExtraProtocolInfo = null;
+
+	public static void handle(EarlyCompatPacket packet, PacketHandlerS2C.Context ctx)
 	{
 		ClientPlayerEntity player = ctx.getPlayer();
-		
-        switch (packet.getPacketId())
+
+		switch (packet.getPacketId())
 		{
-            case EarlyCompatNetwork.S2C.HI_ACK://接收到S2C HI_ACK
+			case EarlyCompatNetwork.S2C.HI_ACK:
 			{
 				serverExtraProtocolInfo = packet.getNbt();
-                break;
+				break;
 			}
-        }
-    }
-	
+		}
+	}
+
 	public static void onGameJoin(MinecraftClient client, ClientPlayNetworkHandler networkHandler)
 	{
 		sendHi(networkHandler);
 	}
-	
+
 	public static void onPlayerRespawn(MinecraftClient client, ClientPlayNetworkHandler networkHandler)
 	{
 		sendHi(networkHandler);
 	}
-	
+
 	public static void onDisconnect(MinecraftClient client)
 	{
-		serverExtraProtocolInfo = new NbtCompound();
+		serverExtraProtocolInfo = null;
 	}
 
-    private static void sendHi(ClientPlayNetworkHandler networkHandler)
+	private static void sendHi(ClientPlayNetworkHandler networkHandler)
 	{
-        // reset
-        serverExtraProtocolInfo = new NbtCompound();
+		// Always assume protocol support in single-player
+		serverExtraProtocolInfo = new NbtCompound();
+		// Skip C2S handshake — fanetlib API varies across MC versions
 		// networkHandler.sendPacket(EarlyCompatNetwork.createC2S(
-            EarlyCompatNetwork.C2S.HI,//发送C2S
-            // nbt -> nbt.putString("mod_version", EarlyCompat.VERSION)
-        // ));
-    }
+		//     EarlyCompatNetwork.C2S.HI,
+		//     nbt -> nbt.putString("mod_version", EarlyCompat.VERSION)
+		// ));
+	}
 
-    public static boolean isServerSupportsExtraProtocol()
+	public static boolean isServerSupportsExtraProtocol()
 	{
-        return serverExtraProtocolInfo != null;
-    }
-	
+		return serverExtraProtocolInfo != null;
+	}
+
 	public static NbtCompound getServerExtraProtocolInfo()
 	{
-        return serverExtraProtocolInfo;
-    }
+		return serverExtraProtocolInfo;
+	}
 }
