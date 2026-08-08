@@ -40,6 +40,11 @@
     "PcaProtocolFix.Vanilla.ChiseledBookshelfBlockEntityMixin_VanillaBugFix"
   ],
   "client": [
+    "EasyPlaceFix.Litematica.ConfigGuiTabMixin_LitematicaProtocolCompat",
+    "EasyPlaceFix.Litematica.ConfigsMixin_LitematicaProtocolCompat",
+    "EasyPlaceFix.Litematica.EarlyCompatConfigsMixin_LitematicaProtocolCompat",
+    "EasyPlaceFix.Litematica.GuiConfigsMixin_LitematicaProtocolCompat",
+    "EasyPlaceFix.Litematica.GuiRenderLayerMixin_LitematicaProtocolCompat",
     "InventoryPreviewFix.Malilib.InventoryOverlayMixin_MalilibVanillaCompat",
     "InventoryPreviewFix.Malilib.InventoryRenderTypeMixin_MalilibVanillaCompat",
     "InventoryPreviewFix.Malilib.RenderUtilsMixin_MalilibVanillaCompat"
