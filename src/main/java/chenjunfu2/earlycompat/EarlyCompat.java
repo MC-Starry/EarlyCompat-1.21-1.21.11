@@ -16,6 +16,9 @@ public class EarlyCompat implements ModInitializer
 	public static boolean IS_SERVER_ENV = false;
 	public static String VERSION = "NaN";
 
+	// Rail no-update flag — set by client config, read by server mixin
+	public static boolean EASY_PLACE_RAIL_NO_UPDATE = true;
+
 	@Override
 	public void onInitialize()
 	{
