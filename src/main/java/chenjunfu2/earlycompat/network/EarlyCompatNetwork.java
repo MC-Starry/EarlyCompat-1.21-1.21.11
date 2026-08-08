@@ -5,8 +5,9 @@ import me.fallenbreath.fanetlib.api.event.FanetlibServerEvents;
 import me.fallenbreath.fanetlib.api.packet.PacketCodec;
 import me.fallenbreath.fanetlib.api.packet.PacketId;
 import net.minecraft.nbt.NbtCompound;
-import net.minecraft.network.packet.c2s.play.CustomPayloadC2SPacket;
-import net.minecraft.network.packet.s2c.play.CustomPayloadS2CPacket;
+// 1.21: CustomPayload packets moved to common sub-package
+import net.minecraft.network.packet.c2s.common.CustomPayloadC2SPacket;
+import net.minecraft.network.packet.s2c.common.CustomPayloadS2CPacket;
 import me.fallenbreath.fanetlib.api.packet.FanetlibPackets;
 
 import java.util.function.Consumer;
