@@ -5,7 +5,8 @@ import chenjunfu2.earlycompat.util.BlockProtocolStateAdapter;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.LeverBlock;
 import net.minecraft.block.WallMountedBlock;
-import net.minecraft.block.enums.WallMountLocation;
+// WallMountLocation → BlockFace in 1.21 yarn
+import net.minecraft.block.enums.BlockFace;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.item.ItemStack;
@@ -44,7 +45,7 @@ public abstract class LeverBlockMixin_VanillaProtocolCompat extends WallMountedB
 		int faceOridinal = ((extraProtocolValue & 0b0011_0000) >>> 4) % 3;//0~2
 		boolean isPowered = (extraProtocolValue & 0b0100_0000) == 0b0100_0000;
 		return fromState
-			.with(LeverBlock.FACE, WallMountLocation.values()[faceOridinal])
+			.with(LeverBlock.FACE, BlockFace.values()[faceOridinal])
 			.with(LeverBlock.POWERED, isPowered);
 	}
 	

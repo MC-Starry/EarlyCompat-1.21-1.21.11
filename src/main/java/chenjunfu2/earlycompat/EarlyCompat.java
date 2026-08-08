@@ -1,6 +1,5 @@
 package chenjunfu2.earlycompat;
 
-import chenjunfu2.earlycompat.network.EarlyCompatNetwork;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.ModInitializer;
 
@@ -15,22 +14,20 @@ public class EarlyCompat implements ModInitializer
 
 	public static boolean IS_SERVER_ENV = false;
 	public static String VERSION = "NaN";
-	
+
 	@Override
 	public void onInitialize()
 	{
 		var loaderInstance = FabricLoader.getInstance();
-		
-		//设置信息
+
+		// setting info
 		IS_SERVER_ENV = loaderInstance.getEnvironmentType() == EnvType.SERVER;
 		VERSION = loaderInstance.getModContainer(MOD_ID).orElseThrow(RuntimeException::new).getMetadata().getVersion().getFriendlyString();
-		
-		//注册
-		EarlyCompatNetwork.registerPackets();
-		EarlyCompatNetwork.registerServerEvents();
-		if(!IS_SERVER_ENV)
-		{
-			EarlyCompatNetwork.registerClientEvents();
-		}
+
+		// Network registration requires 1.21-compatible fanetlib + mod jars
+		// Uncomment when dependencies are available:
+		// EarlyCompatNetwork.registerPackets();
+		// EarlyCompatNetwork.registerServerEvents();
+		// if(!IS_SERVER_ENV) { EarlyCompatNetwork.registerClientEvents(); }
 	}
 }
