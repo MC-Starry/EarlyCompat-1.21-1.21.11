@@ -141,6 +141,12 @@ public abstract class WorldUtilsMixin_LitematicaProtocolCompat
 	// ============ easy place flag (set only when actually placing with protocol) ============
 
 	// IS_EASY_PLACING is set in applyProtocol() when a block with BlockProtocolStateAdapter is encoded.
-	// It is cleared by AbstractRailBlockMixin after blocking the rail update.
-	// This avoids interfering with normal (non-easy-place) rail placement.
+	// It is cleared by AbstractRailBlockMixin after blocking the rail update,
+	// and also by afterHandleEasyPlace as a safety net (prevents leak if placement doesn't happen).
+
+	@Inject(method = "handleEasyPlace(Lnet/minecraft/client/MinecraftClient;)Z", at = @At("TAIL"))
+	private static void afterHandleEasyPlace(MinecraftClient mc, CallbackInfoReturnable<Boolean> cir)
+	{
+		EarlyCompat.IS_EASY_PLACING = false;
+	}
 }
