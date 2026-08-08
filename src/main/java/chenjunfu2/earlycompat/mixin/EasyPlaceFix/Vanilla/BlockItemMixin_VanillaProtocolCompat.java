@@ -1,7 +1,10 @@
 package chenjunfu2.earlycompat.mixin.EasyPlaceFix.Vanilla;
 
+import chenjunfu2.earlycompat.EarlyCompat;
 import chenjunfu2.earlycompat.accessor.PlaceStateAccessor;
 import chenjunfu2.earlycompat.network.EarlyCompatC2ServerHandler;
+import chenjunfu2.earlycompat.util.BlockPlacer;
+import chenjunfu2.earlycompat.util.BlockProtocolStateAdapter;
 import chenjunfu2.earlycompat.util.ItemStackProtocolDataAdapter;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -29,6 +32,25 @@ import static chenjunfu2.earlycompat.util.EasyPlaceExtraProtocolHelper.*;
 @Mixin(BlockItem.class)
 public abstract class BlockItemMixin_VanillaProtocolCompat implements PlaceStateAccessor
 {
+	// Decode BlockProtocolStateAdapter (rails, bulbs, etc.) during placement
+	@WrapOperation(
+		method = "place(Lnet/minecraft/item/ItemPlacementContext;)Lnet/minecraft/util/ActionResult;",
+		at = @At(value = "INVOKE", target = "Lnet/minecraft/item/BlockItem;getPlacementState(Lnet/minecraft/item/ItemPlacementContext;)Lnet/minecraft/block/BlockState;")
+	)
+	private BlockState decodeProtocolState(BlockItem instance, ItemPlacementContext context, Operation<BlockState> original)
+	{
+		BlockState state = original.call(instance, context);
+		if(isProtocol(getRelativeHitX(context.getHitPos(), context.getBlockPos())))
+		{
+			BlockState decoded = BlockPlacer.alternativeBlockPlacement(state.getBlock(), null, null, context);
+			if(decoded != null) {
+				EarlyCompat.LOGGER.info("[BlockItem] Protocol decoded: {} -> {}", state, decoded);
+				return decoded;
+			}
+		}
+		return state;
+	}
+
 	@WrapOperation
 	(
 		method = "Lnet/minecraft/item/BlockItem;place(Lnet/minecraft/item/ItemPlacementContext;)Lnet/minecraft/util/ActionResult;",
