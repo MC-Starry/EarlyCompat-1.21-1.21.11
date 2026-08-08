@@ -43,10 +43,20 @@ public abstract class BlockItemMixin_VanillaProtocolCompat implements PlaceState
 		double hitX = getRelativeHitX(context.getHitPos(), context.getBlockPos());
 		if(state != null && isProtocol(hitX))
 		{
-			BlockState decoded = BlockPlacer.alternativeBlockPlacement(state.getBlock(), state.getBlock(), null, context);
-			if(decoded != null) {
-				EarlyCompat.LOGGER.info("[BlockItem] Decoded: {} -> {} (hitX={})", state, decoded, hitX);
-				return decoded;
+			// Direct decode for BlockProtocolStateAdapter (bypasses BlockPlacer's wall logic)
+			if(state.getBlock() instanceof BlockProtocolStateAdapter adapter
+				&& adapter.earlycompat$getProtocolType() == BlockProtocolStateAdapter.ProtocolType.REPLACE)
+			{
+				if(state.getBlock().getPlacementState(context) == null) return state;
+				int protocolValue = decodeProtocolValueFromHitDim(hitX);
+				if(isExtraProtocol(protocolValue)) {
+					int rawValue = extraProtocolValueToRawProtocolValue(protocolValue);
+					BlockState decoded = adapter.earlycompat$fromProtocolValue(rawValue, state.getBlock().getPlacementState(context), context);
+					if(decoded != null) {
+						EarlyCompat.LOGGER.info("[BlockItem] Direct decode: {} -> {} (raw={} hitX={})", state, decoded, rawValue, hitX);
+						return decoded;
+					}
+				}
 			}
 		}
 		return state;
