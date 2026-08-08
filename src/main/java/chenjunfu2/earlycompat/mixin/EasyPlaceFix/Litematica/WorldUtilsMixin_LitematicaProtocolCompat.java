@@ -100,6 +100,9 @@ public abstract class WorldUtilsMixin_LitematicaProtocolCompat
 		if(blockProtocolStateAdapter.earlycompat$getProtocolType() != BlockProtocolStateAdapter.ProtocolType.REPLACE)
 			return;
 
+		// Signal that easy place is encoding protocol — rail mixin reads this
+		EarlyCompat.IS_EASY_PLACING = true;
+
 		int protocolRawValue = blockProtocolStateAdapter.earlycompat$toProtocolValue(0, state);
 		Vec3d returnValue;
 		if(isWallBlock)
@@ -135,27 +138,9 @@ public abstract class WorldUtilsMixin_LitematicaProtocolCompat
 		return addExtraProtocolBit(blockProtocolStateAdapter.earlycompat$toProtocolValue(protocolValue, state));
 	}
 
-	// ============ handleEasyPlace hooks (sets IS_EASY_PLACING for rail mixin) ============
+	// ============ easy place flag (set only when actually placing with protocol) ============
 
-	@ModifyVariable
-	(
-		method = "handleEasyPlace(Lnet/minecraft/client/MinecraftClient;)Z",
-		at = @At(value = "HEAD"),
-		argsOnly = true
-	)
-	private static MinecraftClient onHandleEasyPlace(MinecraftClient mc)
-	{
-		EarlyCompat.IS_EASY_PLACING = true;
-		return mc;
-	}
-
-	@Inject
-	(
-		method = "handleEasyPlace(Lnet/minecraft/client/MinecraftClient;)Z",
-		at = @At(value = "TAIL")
-	)
-	private static void afterHandleEasyPlace(MinecraftClient mc, CallbackInfoReturnable<Boolean> cir)
-	{
-		EarlyCompat.IS_EASY_PLACING = false;
-	}
+	// IS_EASY_PLACING is set in applyProtocol() when a block with BlockProtocolStateAdapter is encoded.
+	// It is cleared by AbstractRailBlockMixin after blocking the rail update.
+	// This avoids interfering with normal (non-easy-place) rail placement.
 }
