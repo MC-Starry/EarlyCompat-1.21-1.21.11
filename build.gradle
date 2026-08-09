@@ -23,11 +23,12 @@ loom {
 
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	mappings("net.fabricmc:yarn:${project.yarn_mappings}:v2")
+	// 26.x has no yarn mappings — use official Mojang mappings
+	mappings(loom.officialMojangMappings())
 	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-	// fanetlib — network layer (0.2.8-mc1.21.1 from local maven)
+	// fanetlib — network layer (26.x build from maven.fallenbreath.me)
 	modImplementation "me.fallenbreath:fanetlib:${project.fanetlib_version}"
 
 	// Place 1.21-compatible mod jars in libs/ and uncomment:
