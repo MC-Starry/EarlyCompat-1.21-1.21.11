@@ -2,9 +2,6 @@ package chenjunfu2.earlycompat.mixin.EasyPlaceFix.Litematica;
 
 import chenjunfu2.earlycompat.accessor.ConfigGuiTabAccessor;
 import chenjunfu2.earlycompat.config.LitematicaEarlyCompatConfigs;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
 import fi.dy.masa.litematica.data.DataManager;
 import fi.dy.masa.litematica.gui.GuiConfigs;
 import fi.dy.masa.malilib.gui.GuiConfigsBase;
@@ -12,7 +9,6 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.screen.Screen;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.gen.Invoker;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -27,24 +23,14 @@ public abstract class GuiConfigsMixin_LitematicaProtocolCompat extends GuiConfig
 	{
 		super(listX, listY, modId, parent, titleKey, args);
 	}
-	
-	@Invoker(value = "createButton", remap = false)
-    public abstract int earlycompat_shadow$createButton(int x, int y, int width, GuiConfigs.ConfigGuiTab tab);
-	
-	@WrapOperation
-	(
-		method = "Lfi/dy/masa/litematica/gui/GuiConfigs;initGui()V",
-		at = @At(value = "INVOKE", target = "Lfi/dy/masa/litematica/gui/GuiConfigs;createButton(IIILfi/dy/masa/litematica/gui/GuiConfigs$ConfigGuiTab;)I", ordinal = 5),
-		remap = false
-	)
-	public int initMyGui(GuiConfigs instance, int x, int y, int width, GuiConfigs.ConfigGuiTab tab, Operation<Integer> original, @Local(name = "x") int guiX, @Local(name = "y") int guiY)
-	{
-		int ret = original.call(instance,x,y,width,tab);
-		guiX += ret;
-		
-		return earlycompat_shadow$createButton(guiX, guiY, -1, ConfigGuiTabAccessor.EARLY_COMPAT_TAB_KEY);
-	}
-	
+
+	/*
+	 * litematica 0.26+ builds the config tab buttons in a loop over ConfigGuiTab.values().
+	 * The EARLY_COMPAT enum value injected by ConfigGuiTabMixin is picked up by that loop
+	 * automatically, so no initGui @WrapOperation is needed on this branch anymore.
+	 * (On older litematica the tab button was appended after the 6th createButton call.)
+	 */
+
 	@Inject
 	(
 		method = "Lfi/dy/masa/litematica/gui/GuiConfigs;getConfigs()Ljava/util/List;",
@@ -52,12 +38,12 @@ public abstract class GuiConfigsMixin_LitematicaProtocolCompat extends GuiConfig
 		cancellable = true,
 		remap = false
 	)
-    private void getConfigs(CallbackInfoReturnable<List<ConfigOptionWrapper>> cir)
+	private void getConfigs(CallbackInfoReturnable<List<ConfigOptionWrapper>> cir)
 	{
-        if (ConfigGuiTabAccessor.EARLY_COMPAT_TAB_KEY == DataManager.getConfigGuiTab())
+		if (ConfigGuiTabAccessor.EARLY_COMPAT_TAB_KEY == DataManager.getConfigGuiTab())
 		{
-            cir.setReturnValue(ConfigOptionWrapper.createFor(LitematicaEarlyCompatConfigs.OPTIONS));
+			cir.setReturnValue(ConfigOptionWrapper.createFor(LitematicaEarlyCompatConfigs.OPTIONS));
 			cir.cancel();
-        }
-    }
+		}
+	}
 }
