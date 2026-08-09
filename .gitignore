@@ -41,3 +41,7 @@ replay_*.log
 
 # other
 other/
+
+# local dependency jars (downloaded/copied locally, not committed)
+libs/
+libs_backup/
