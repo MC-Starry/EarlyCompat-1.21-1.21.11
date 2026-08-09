@@ -30,6 +30,9 @@ dependencies {
 	// fanetlib — network layer (0.2.8-mc1.21.1 from local maven)
 	modImplementation "me.fallenbreath:fanetlib:${project.fanetlib_version}"
 
+	// Force mixinextras 0.5.3 — fabric-api 0.141.x needs MIXINEXTRAS:EXPRESSION injection point
+	modImplementation "io.github.llamalad7:mixinextras-fabric:0.5.3"
+
 	// 1.21.11: compile against the same malilib/litematica versions used at runtime
 	modCompileOnly fileTree(dir: 'libs-1.21.11', include: ['*.jar'])
 }
