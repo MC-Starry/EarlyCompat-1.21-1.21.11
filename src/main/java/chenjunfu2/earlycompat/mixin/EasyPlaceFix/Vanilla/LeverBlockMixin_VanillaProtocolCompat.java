@@ -7,6 +7,7 @@ import net.minecraft.block.LeverBlock;
 import net.minecraft.block.WallMountedBlock;
 // WallMountLocation → BlockFace in 1.21 yarn
 import net.minecraft.block.enums.BlockFace;
+import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.item.ItemStack;
@@ -82,7 +83,7 @@ public abstract class LeverBlockMixin_VanillaProtocolCompat extends WallMountedB
 			return;//当前不是轻松放置，跳过
 		}
 		
-        if (!world.isClient && state.get(LeverBlock.POWERED))//更新一下附着方块的临近
+        if (!(world instanceof ClientWorld) && state.get(LeverBlock.POWERED))//更新一下附着方块的临近
 		{
 			//world.updateNeighborsAlways(pos, (LeverBlock)(Object)this);
             // world.updateNeighborsAlways(pos.offset(getDirection(state).getOpposite()), (LeverBlock)(Object)this);
