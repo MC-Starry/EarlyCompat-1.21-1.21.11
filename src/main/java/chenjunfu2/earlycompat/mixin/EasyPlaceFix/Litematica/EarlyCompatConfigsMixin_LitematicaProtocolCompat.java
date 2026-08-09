@@ -12,6 +12,11 @@ import org.spongepowered.asm.mixin.Overwrite;
 @Environment(EnvType.CLIENT)
 public class EarlyCompatConfigsMixin_LitematicaProtocolCompat
 {
+	/**
+	 * @author chenjunfu2
+	 * @reason Overwrite the hardcoded rail no-update config with the Litematica config
+	 *         option, syncing the flag to the common class for the server-side mixin.
+	 */
 	@Overwrite(remap = false)
 	public static boolean EASY_PLACE_RAIL_BLOCK_NO_SHAPE_UPDATE()
 	{
@@ -19,7 +24,11 @@ public class EarlyCompatConfigsMixin_LitematicaProtocolCompat
 		EarlyCompat.EASY_PLACE_RAIL_NO_UPDATE = val; // sync to common class for server mixin
 		return val;
 	}
-	
+
+	/**
+	 * @author chenjunfu2
+	 * @reason Overwrite the hardcoded crafter slot-lock config with the Litematica config option.
+	 */
 	@Overwrite(remap = false)
 	public static boolean EASY_PLACE_CRAFTER_LOCK_SLOT()
 	{
