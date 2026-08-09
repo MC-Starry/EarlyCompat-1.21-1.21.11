@@ -30,7 +30,7 @@ public abstract class PlacementHandlerMixin_LitematicaProtocolCompat
 	{
 		if(!EASY_PLACE_V2_PROTOCOL_EXTRA.getBooleanValue()) return;
 
-		double relativeHitX = getRelativeHitX(context.getHitVec(), context.getPos());
+		double relativeHitX = getRelativeHitX(context.hitVec(), context.pos());
 		if(!isProtocol(relativeHitX)) return;
 
 		int protocolValue = decodeProtocolValueFromHitDim(relativeHitX);
@@ -40,7 +40,7 @@ public abstract class PlacementHandlerMixin_LitematicaProtocolCompat
 		if(adapter.earlycompat$getProtocolType() != BlockProtocolStateAdapter.ProtocolType.REPLACE) return;
 
 		int rawProtocolValue = extraProtocolValueToRawProtocolValue(protocolValue);
-		BlockState newState = adapter.earlycompat$fromProtocolValue(rawProtocolValue, state, context.getItemPlacementContext());
+		BlockState newState = adapter.earlycompat$fromProtocolValue(rawProtocolValue, state, context.itemPlacementContext());
 		if(newState != null) {
 			cir.setReturnValue(newState);
 			cir.cancel();

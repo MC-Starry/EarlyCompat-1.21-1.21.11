@@ -30,8 +30,8 @@ dependencies {
 	// fanetlib — network layer (0.2.8-mc1.21.1 from local maven)
 	modImplementation "me.fallenbreath:fanetlib:${project.fanetlib_version}"
 
-	// Place 1.21-compatible mod jars in libs/ and uncomment:
-	modCompileOnly fileTree(dir: 'libs', include: ['*.jar'])
+	// 1.21.11: compile against the same malilib/litematica versions used at runtime
+	modCompileOnly fileTree(dir: 'libs-1.21.11', include: ['*.jar'])
 }
 
 processResources {
